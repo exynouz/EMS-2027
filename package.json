@@ -1,0 +1,29 @@
+{
+  "name": "ems-2027-react",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "concurrently -k \"node --watch server/index.js\" \"vite --host 127.0.0.1\"",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "preview": "vite preview",
+    "test": "node --test server/api.test.js",
+    "db:setup": "node server/setup-db.js",
+    "predev": "npm run db:setup",
+    "prestart": "npm run db:setup",
+    "db:seed": "node server/seed.js"
+  },
+  "dependencies": {
+    "concurrently": "^9.2.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.1.0",
+    "mysql2": "^3.26.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "vite": "^6.0.0"
+  }
+}
