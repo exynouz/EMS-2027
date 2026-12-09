@@ -12,7 +12,7 @@ services:
       - ./backend/.env
     networks:
       - ems_network
-      - mysql_database
+      - mysql_default
 
   frontend:
     image: ${FRONTEND_IMAGE}
@@ -31,5 +31,5 @@ services:
 networks:
   ems_network:
     driver: bridge
-  mysql_database:
+  mysql_default:
     external: true

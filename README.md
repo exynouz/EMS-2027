@@ -42,15 +42,15 @@ Buka **http://localhost:3001**. Backend menyajikan hasil build React dan API pad
 
 ## Docker Compose deployment
 
-Deployment memakai dua image: Express API dan Nginx untuk frontend. MySQL harus sudah berjalan pada Docker network eksternal `mysql_database`.
+Deployment memakai dua image: Express API dan Nginx untuk frontend. MySQL harus sudah berjalan pada Docker network eksternal `mysql_default`.
 
 1. Buat network sekali saja bila belum ada:
 
 ```powershell
-docker network create mysql_database
+docker network create mysql_default
 ```
 
-2. Salin `backend/.env.example` menjadi `backend/.env`, lalu isi `DB_HOST` dengan nama container MySQL pada network tersebut serta kredensial database deployment.
+2. Salin `backend/.env.example` menjadi `backend/.env`, lalu isi `DB_HOST` dengan nama container MySQL pada network tersebut serta kredensial database deployment. Gunakan nama service/container MySQL di network `mysql_default`.
 3. Buat file `.env` di root untuk tag image:
 
 ```env
