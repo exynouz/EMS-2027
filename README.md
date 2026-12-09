@@ -40,6 +40,32 @@ npm start
 
 Buka **http://localhost:3001**. Backend menyajikan hasil build React dan API pada alamat yang sama.
 
+## Docker Compose deployment
+
+Deployment memakai dua image: Express API dan Nginx untuk frontend. MySQL harus sudah berjalan pada Docker network eksternal `mysql_database`.
+
+1. Buat network sekali saja bila belum ada:
+
+```powershell
+docker network create mysql_database
+```
+
+2. Salin `backend/.env.example` menjadi `backend/.env`, lalu isi `DB_HOST` dengan nama container MySQL pada network tersebut serta kredensial database deployment.
+3. Buat file `.env` di root untuk tag image:
+
+```env
+BACKEND_IMAGE=ems-backend:latest
+FRONTEND_IMAGE=ems-frontend:latest
+```
+
+4. Build dan jalankan:
+
+```powershell
+docker compose up -d --build
+```
+
+Frontend Nginx tersedia pada `http://localhost:5302`. Backend API tersedia pada `http://localhost:5301`. Nginx meneruskan `/api` ke container backend. Jangan jalankan `npm run db:seed` pada deployment production.
+
 ## Pengujian
 
 `npm test` menguji login, penolakan akses, validasi item, rollback transaksi duplikat, serta alur RFE → estimasi → quotation/PO pada database uji terpisah. Database uji dihapus setelah pengujian. User database perlu izin membuat dan menghapus database untuk menjalankan tes.

@@ -1,0 +1,15 @@
+FROM node:22-slim
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+
+COPY server ./server
+COPY shared ./shared
+COPY database.sql ./
+
+ENV NODE_ENV=production
+EXPOSE 3001
+
+CMD ["npm", "start"]

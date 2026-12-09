@@ -1,0 +1,10 @@
+.git
+.codebase-memory
+.env
+node_modules
+dist
+*.log
+*.bak
+Dockerfile*
+compose.yaml
+backend/.env

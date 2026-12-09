@@ -542,4 +542,4 @@ app.use((err,req,res,next)=>{
  if(status===500) console.error(err);
  res.status(status).json({error:err.code==='ER_DUP_ENTRY'?'Nomor RFE, PCE, atau quotation sudah digunakan.':status===500?'Database/server bermasalah. Periksa MySQL dan terminal backend.':err.message});
 });
-if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) app.listen(Number(process.env.PORT)||3001,'127.0.0.1',()=>console.log('EMS: http://localhost:'+(process.env.PORT||3001)));
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) app.listen(Number(process.env.PORT)||3001,'0.0.0.0',()=>console.log('EMS: http://localhost:'+(process.env.PORT||3001)));
